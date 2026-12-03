@@ -1,5 +1,5 @@
-** Drc report for pcb/final11.kicad_pcb **
-** Created on 2026-11-24 21:27:30 **
+** Drc report for pcb/gardennode.kicad_pcb **
+** Created on 2026-12-02 20:45:54 **
 
 ** Found 79 DRC violations **
 [starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
@@ -236,11 +236,11 @@
 [hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)
     Rule: board setup constraints hole; Severity: error
     @(55.8050 mm, 61.1100 mm): NPTH pad of J1
-    @(56.8800 mm, 60.8000 mm): Pad B12 [GND] of J1 on F.Cu
+    @(56.8800 mm, 60.8000 mm): Pad A1 [GND] of J1 on F.Cu
 [hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)
     Rule: board setup constraints hole; Severity: error
     @(55.8050 mm, 61.1100 mm): NPTH pad of J1
-    @(56.8800 mm, 60.8000 mm): Pad A1 [GND] of J1 on F.Cu
+    @(56.8800 mm, 60.8000 mm): Pad B12 [GND] of J1 on F.Cu
 [hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)
     Rule: board setup constraints hole; Severity: error
     @(55.8050 mm, 66.8900 mm): NPTH pad of J1

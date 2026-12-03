@@ -17,10 +17,20 @@ ex0, ex1, ey0, ey1 = xs_.min(), xs_.max(), ys_.min(), ys_.max()
 sx = (ex1 - ex0) / pcbnew.ToMM(bb.GetWidth()); sy = (ey1 - ey0) / pcbnew.ToMM(bb.GetHeight())
 def px(v): return (ex0 + (pcbnew.ToMM(v.x) - pcbnew.ToMM(bb.GetLeft())) * sx, ey0 + (pcbnew.ToMM(v.y) - pcbnew.ToMM(bb.GetTop())) * sy)
 holes = Image.new('L', (W, H), 0); hd = ImageDraw.Draw(holes)
+import math
+def slot(x, y, w, h, ang):
+    # stadium (oval drill) of w x h px, rotated by ang degrees (KiCad: counter-clockwise, y down)
+    r = min(w, h) / 2; L = max(w, h) / 2 - r
+    a = math.radians(-ang) + (0 if w >= h else math.pi / 2)
+    ux, uy = math.cos(a), math.sin(a)
+    for t in range(0, 21):
+        cx, cy = x + ux * (-L + 2 * L * t / 20), y + uy * (-L + 2 * L * t / 20)
+        hd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
 for p in b.GetPads():
     if p.GetDrillSize().x > 0:
-        x, y = px(p.GetPosition()); r = pcbnew.ToMM(p.GetDrillSize().x) / 2 * sx; ry = pcbnew.ToMM(p.GetDrillSize().y) / 2 * sy
-        hd.ellipse([x - r, y - ry, x + r, y + ry], fill=255)
+        x, y = px(p.GetPosition())
+        w = pcbnew.ToMM(p.GetDrillSize().x) * sx; h = pcbnew.ToMM(p.GetDrillSize().y) * sy
+        slot(x, y, w, h, p.GetOrientationDegrees())   # was an axis-aligned ellipse: drew rotated slots 90 deg off
 for t in b.GetTracks():
     if t.GetClass() == 'PCB_VIA':
         x, y = px(t.GetPosition()); r = pcbnew.ToMM(t.GetDrillValue()) / 2 * sx; hd.ellipse([x - r, y - r, x + r, y + r], fill=255)

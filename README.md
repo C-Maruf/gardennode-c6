@@ -72,6 +72,16 @@ DRC is clean, with no unconnected nets and no clearance errors. The few items le
 - **Thermal spokes:** a few single-spoke thermal reliefs.
 - **Edge silkscreen:** two marks clipped at the board edge.
 
+## Changes after design review (2026-12-02)
+
+`tools/review_fixes.py` applies these to the board. DRC results are unchanged: 0 unconnected pads, and the same expected items listed above.
+
+- **Antenna keep-out:** the copper-free area beside the antenna now extends 14 mm to the left of the module instead of 1.5 mm.
+- **Charger cooling:** the BQ24074 exposed pad now has 3 thermal vias instead of 1, with paste openings moved off the vias. A 4th doesn't fit because the VBAT trace runs under the pad on the bottom layer.
+- **ESP32 module:** a pin-1 dot was added next to U4.
+- **Silkscreen:** 15 ground stitching vias that sat under legend text were removed.
+- **Render script:** `tools/render.py` now draws rotated slot drills correctly. The fab files were always right, but the old render showed the USB-C shell slots turned 90°.
+
 ## Enclosure
 
 The enclosure source is OpenSCAD, so all the dimensions are parameters at the top of the file.
