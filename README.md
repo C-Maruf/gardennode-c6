@@ -2,7 +2,7 @@
 
 A solar-powered sensor node for gardens and greenhouses. It measures soil moisture, soil temperature, air temperature and humidity, then reports everything to Home Assistant over Wi-Fi. It can also switch a 12/24 V irrigation valve or pump.
 
-![Top of the board](pcb/render_top.png)
+![GardenNode-C6 rev A, top view](pcb/render_top.png)
 
 **Status:** design complete (rev A). It hasn't been fabricated, so treat it as untested hardware.
 
