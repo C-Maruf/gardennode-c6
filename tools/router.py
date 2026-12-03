@@ -1,6 +1,6 @@
 """Small 2-layer grid A* autorouter for pcbnew boards (KiCad 7).
 usage: /usr/bin/python3 router.py in.kicad_pcb out.kicad_pcb
-GND is left to copper pours + stitching vias (added in finish step)."""
+GND is left to copper pours + stitching vias (added by pours.py)."""
 import sys, heapq, math, time
 import numpy as np
 from scipy import ndimage

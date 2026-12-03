@@ -1,7 +1,10 @@
 """Single source of truth for the GardenNode-C6 rev A netlist and BOM.
 Every schematic, PCB and BOM file is generated from this list."""
-SYM = '/usr/share/kicad/symbols/'
-ESPSYM = '/home/claude/dl/esp/symbols/Espressif.kicad_sym'
+import os
+SYM = os.environ.get('KICAD7_SYMBOL_DIR', '/usr/share/kicad/symbols') + '/'
+# Espressif KiCad library (https://github.com/espressif/kicad-libraries); set ESPRESSIF_KICAD_LIB or put it in lib/espressif
+ESPLIB = os.environ.get('ESPRESSIF_KICAD_LIB', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib', 'espressif'))
+ESPSYM = os.path.join(ESPLIB, 'symbols', 'Espressif.kicad_sym')
 
 def R(ref, val, a, b, mpn, fp='Resistor_SMD:R_0603_1608Metric', mfr='Yageo', grp=None):
     return dict(ref=ref, lib=SYM+'Device.kicad_sym', sym='R', fp=fp, value=val, mfr=mfr, mpn=mpn, pins={'1': a, '2': b}, grp=grp)

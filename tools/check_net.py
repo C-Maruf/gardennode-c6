@@ -6,7 +6,7 @@ got = {}
 for n in find(find1(t, 'nets'), 'net'):
     name = find1(n, 'name')[1].lstrip('/')
     nodes = {(find1(x, 'ref')[1], find1(x, 'pin')[1]) for x in find(n, 'node') if not find1(x, 'ref')[1].startswith('#')}
-    if nodes: got[name] = nodes
+    if nodes and not name.startswith('unconnected-'): got[name] = nodes   # KiCad names no-connect pins 'unconnected-(...)'
 exp = {k: set(v) for k, v in nets().items()}
 bad = 0
 for k in sorted(set(exp) | set(got)):

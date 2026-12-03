@@ -1,3 +1,4 @@
+"""Add reverse-battery protection (Q3, R25) next to BT1 and give the holder its own VBAT_RAW net."""
 import sys, pcbnew
 from pcbnew import FromMM as MM, VECTOR2I, EDA_ANGLE, DEGREES_T
 b = pcbnew.LoadBoard(sys.argv[1]); OX = OY = 50.0

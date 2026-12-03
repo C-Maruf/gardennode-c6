@@ -1,4 +1,4 @@
-"""GND clean-up after finish.py: tie EPAD vias to pads, fix unconnected GND pads, drop orphan stitch vias."""
+"""GND clean-up after pours.py: tie EPAD vias to pads, fix unconnected GND pads, drop orphan stitch vias."""
 import sys, re, math
 import pcbnew
 from pcbnew import FromMM as MM, ToMM, VECTOR2I

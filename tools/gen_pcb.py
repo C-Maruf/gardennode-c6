@@ -3,9 +3,9 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import pcbnew
 from pcbnew import VECTOR2I, FromMM as MM, EDA_ANGLE, DEGREES_T
-from design import parts
+from design import parts, ESPLIB
 
-FPLIBS = {'Espressif': '/home/claude/dl/esp/footprints/Espressif.pretty'}
+FPLIBS = {'Espressif': os.path.join(ESPLIB, 'footprints', 'Espressif.pretty')}
 def fplib(nick): return FPLIBS.get(nick, f'/usr/share/kicad/footprints/{nick}.pretty')
 
 W, H = 100.0, 82.0          # board size, mm

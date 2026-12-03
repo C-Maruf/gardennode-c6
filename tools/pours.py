@@ -1,4 +1,4 @@
-"""Add GND pours + stitching, fill, DRC.  usage: /usr/bin/python3 finish.py routed.kicad_pcb final.kicad_pcb"""
+"""Add GND pours + stitching, fill, DRC.  usage: /usr/bin/python3 pours.py routed.kicad_pcb final.kicad_pcb"""
 import sys, math
 import numpy as np
 from scipy import ndimage
